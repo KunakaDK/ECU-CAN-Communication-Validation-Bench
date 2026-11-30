@@ -28,8 +28,7 @@ public:
     }
 };
 
-inline void require(bool condition, const char* expression,
-                    const char* file, int line) {
+inline void require(bool condition, const char* expression, const char* file, int line) {
     if (!condition) {
         std::ostringstream message;
         message << file << ':' << line << ": requirement failed: " << expression;
@@ -58,10 +57,10 @@ inline int run_all() {
     return failed == 0U ? 0 : 1;
 }
 
-} // namespace testfw
+}  // namespace testfw
 
-#define TEST_CASE(name) \
-    static void name(); \
+#define TEST_CASE(name)                                           \
+    static void name();                                           \
     static const testfw::Registrar name##_registrar{#name, name}; \
     static void name()
 

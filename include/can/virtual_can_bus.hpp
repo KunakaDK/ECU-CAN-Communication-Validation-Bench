@@ -1,11 +1,11 @@
 #pragma once
 
-#include "can/frame.hpp"
-
 #include <cstddef>
 #include <deque>
 #include <functional>
 #include <vector>
+
+#include "can/frame.hpp"
 
 namespace can_sim {
 
@@ -28,4 +28,4 @@ private:
     std::size_t delivered_frames_{0};
 };
 
-} // namespace can_sim
+}  // namespace can_sim

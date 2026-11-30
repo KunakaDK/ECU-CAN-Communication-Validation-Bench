@@ -1,9 +1,8 @@
-#include "test_framework.hpp"
+#include <stdexcept>
 
 #include "ecu/frame_factory.hpp"
+#include "test_framework.hpp"
 #include "validation/frame_validator.hpp"
-
-#include <stdexcept>
 
 TEST_CASE(accepts_valid_vehicle_speed_frame) {
     validation::FrameValidator validator;
@@ -85,7 +84,7 @@ TEST_CASE(rejects_vehicle_speed_outside_configured_range) {
     frame.id = validation::FrameValidator::kSpeedCanId;
     frame.dlc = 2;
     frame.data[0] = 0x09;
-    frame.data[1] = 0xC5; // 2501 * 0.1 = 250.1 km/h
+    frame.data[1] = 0xC5;  // 2501 * 0.1 = 250.1 km/h
     const auto result = validator.validate(frame);
     REQUIRE(!result.accepted);
     REQUIRE(result.code == validation::DiagnosticCode::SignalOutOfRange);
@@ -96,7 +95,7 @@ TEST_CASE(rejects_coolant_temperature_outside_configured_range) {
     can_sim::CanFrame frame;
     frame.id = validation::FrameValidator::kCoolantCanId;
     frame.dlc = 1;
-    frame.data[0] = 191; // 191 - 40 = 151 C
+    frame.data[0] = 191;  // 191 - 40 = 151 C
     const auto result = validator.validate(frame);
     REQUIRE(!result.accepted);
     REQUIRE(result.code == validation::DiagnosticCode::SignalOutOfRange);
@@ -117,12 +116,21 @@ TEST_CASE(frame_factory_rejects_values_outside_signal_ranges) {
     bool speed_threw = false;
     bool temp_threw = false;
     bool pedal_threw = false;
-    try { (void)ecu_sim::FrameFactory::vehicle_speed(251.0); }
-    catch (const std::out_of_range&) { speed_threw = true; }
-    try { (void)ecu_sim::FrameFactory::coolant_temperature(151.0); }
-    catch (const std::out_of_range&) { temp_threw = true; }
-    try { (void)ecu_sim::FrameFactory::accelerator_pedal(101.0); }
-    catch (const std::out_of_range&) { pedal_threw = true; }
+    try {
+        (void)ecu_sim::FrameFactory::vehicle_speed(251.0);
+    } catch (const std::out_of_range&) {
+        speed_threw = true;
+    }
+    try {
+        (void)ecu_sim::FrameFactory::coolant_temperature(151.0);
+    } catch (const std::out_of_range&) {
+        temp_threw = true;
+    }
+    try {
+        (void)ecu_sim::FrameFactory::accelerator_pedal(101.0);
+    } catch (const std::out_of_range&) {
+        pedal_threw = true;
+    }
     REQUIRE(speed_threw);
     REQUIRE(temp_threw);
     REQUIRE(pedal_threw);

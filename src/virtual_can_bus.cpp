@@ -31,16 +31,10 @@ std::size_t VirtualCanBus::dispatch() {
     return dispatched;
 }
 
-std::size_t VirtualCanBus::pending_frames() const noexcept {
-    return queue_.size();
-}
+std::size_t VirtualCanBus::pending_frames() const noexcept { return queue_.size(); }
 
-std::size_t VirtualCanBus::transmitted_frames() const noexcept {
-    return transmitted_frames_;
-}
+std::size_t VirtualCanBus::transmitted_frames() const noexcept { return transmitted_frames_; }
 
-std::size_t VirtualCanBus::delivered_frames() const noexcept {
-    return delivered_frames_;
-}
+std::size_t VirtualCanBus::delivered_frames() const noexcept { return delivered_frames_; }
 
-} // namespace can_sim
+}  // namespace can_sim

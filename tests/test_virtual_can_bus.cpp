@@ -1,9 +1,8 @@
-#include "test_framework.hpp"
+#include <vector>
 
 #include "can/virtual_can_bus.hpp"
 #include "ecu/frame_factory.hpp"
-
-#include <vector>
+#include "test_framework.hpp"
 
 TEST_CASE(bus_queues_and_dispatches_frames_in_fifo_order) {
     can_sim::VirtualCanBus bus;

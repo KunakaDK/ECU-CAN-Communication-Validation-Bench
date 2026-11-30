@@ -6,20 +6,16 @@
 namespace validation {
 namespace {
 
-ValidationResult reject(const DiagnosticCode code,
-                        const SignalType signal,
-                        const bool safety_relevant,
-                        const std::string& message) {
+ValidationResult reject(const DiagnosticCode code, const SignalType signal,
+                        const bool safety_relevant, const std::string& message) {
     return ValidationResult{false, safety_relevant, code, signal, 0.0, message};
 }
 
-ValidationResult accept(const SignalType signal,
-                        const double value,
-                        const std::string& message) {
+ValidationResult accept(const SignalType signal, const double value, const std::string& message) {
     return ValidationResult{true, false, DiagnosticCode::None, signal, value, message};
 }
 
-} // namespace
+}  // namespace
 
 ValidationResult FrameValidator::validate(const can_sim::CanFrame& frame) const {
     if (frame.extended_id) {
@@ -31,9 +27,8 @@ ValidationResult FrameValidator::validate(const can_sim::CanFrame& frame) const 
                       "Standard CAN identifier is greater than 0x7FF");
     }
     if (frame.dlc > 8U) {
-        const bool known_id = frame.id == kSpeedCanId ||
-                              frame.id == kCoolantCanId ||
-                              frame.id == kPedalCanId;
+        const bool known_id =
+            frame.id == kSpeedCanId || frame.id == kCoolantCanId || frame.id == kPedalCanId;
         SignalType signal = SignalType::Unknown;
         if (frame.id == kSpeedCanId) signal = SignalType::VehicleSpeed;
         if (frame.id == kCoolantCanId) signal = SignalType::CoolantTemperature;
@@ -47,9 +42,9 @@ ValidationResult FrameValidator::validate(const can_sim::CanFrame& frame) const 
             return reject(DiagnosticCode::UnexpectedDlc, SignalType::VehicleSpeed, true,
                           "Vehicle-speed frame requires exactly 2 data bytes");
         }
-        const auto raw = static_cast<std::uint16_t>(
-            (static_cast<std::uint16_t>(frame.data[0]) << 8U) |
-            static_cast<std::uint16_t>(frame.data[1]));
+        const auto raw =
+            static_cast<std::uint16_t>((static_cast<std::uint16_t>(frame.data[0]) << 8U) |
+                                       static_cast<std::uint16_t>(frame.data[1]));
         const double speed_kmh = static_cast<double>(raw) * 0.1;
         if (speed_kmh < 0.0 || speed_kmh > 250.0) {
             return reject(DiagnosticCode::SignalOutOfRange, SignalType::VehicleSpeed, true,
@@ -65,8 +60,9 @@ ValidationResult FrameValidator::validate(const can_sim::CanFrame& frame) const 
         }
         const double temperature_c = static_cast<double>(frame.data[0]) - 40.0;
         if (temperature_c < -40.0 || temperature_c > 150.0) {
-            return reject(DiagnosticCode::SignalOutOfRange, SignalType::CoolantTemperature, true,
-                          "Decoded coolant temperature is outside the configured -40-150 C test range");
+            return reject(
+                DiagnosticCode::SignalOutOfRange, SignalType::CoolantTemperature, true,
+                "Decoded coolant temperature is outside the configured -40-150 C test range");
         }
         return accept(SignalType::CoolantTemperature, temperature_c,
                       "Coolant-temperature signal is valid");
@@ -79,8 +75,9 @@ ValidationResult FrameValidator::validate(const can_sim::CanFrame& frame) const 
         }
         const double pedal_percent = static_cast<double>(frame.data[0]);
         if (pedal_percent < 0.0 || pedal_percent > 100.0) {
-            return reject(DiagnosticCode::SignalOutOfRange, SignalType::AcceleratorPedal, true,
-                          "Decoded accelerator-pedal value is outside the configured 0-100% test range");
+            return reject(
+                DiagnosticCode::SignalOutOfRange, SignalType::AcceleratorPedal, true,
+                "Decoded accelerator-pedal value is outside the configured 0-100% test range");
         }
         return accept(SignalType::AcceleratorPedal, pedal_percent,
                       "Accelerator-pedal signal is valid");
@@ -94,25 +91,36 @@ ValidationResult FrameValidator::validate(const can_sim::CanFrame& frame) const 
 
 std::string to_string(const DiagnosticCode code) {
     switch (code) {
-        case DiagnosticCode::None: return "NONE";
-        case DiagnosticCode::InvalidStandardId: return "INVALID_STANDARD_ID";
-        case DiagnosticCode::UnsupportedExtendedId: return "UNSUPPORTED_EXTENDED_ID";
-        case DiagnosticCode::DlcExceedsClassicCan: return "DLC_EXCEEDS_CLASSIC_CAN";
-        case DiagnosticCode::UnknownCanId: return "UNKNOWN_CAN_ID";
-        case DiagnosticCode::UnexpectedDlc: return "UNEXPECTED_DLC";
-        case DiagnosticCode::SignalOutOfRange: return "SIGNAL_OUT_OF_RANGE";
+        case DiagnosticCode::None:
+            return "NONE";
+        case DiagnosticCode::InvalidStandardId:
+            return "INVALID_STANDARD_ID";
+        case DiagnosticCode::UnsupportedExtendedId:
+            return "UNSUPPORTED_EXTENDED_ID";
+        case DiagnosticCode::DlcExceedsClassicCan:
+            return "DLC_EXCEEDS_CLASSIC_CAN";
+        case DiagnosticCode::UnknownCanId:
+            return "UNKNOWN_CAN_ID";
+        case DiagnosticCode::UnexpectedDlc:
+            return "UNEXPECTED_DLC";
+        case DiagnosticCode::SignalOutOfRange:
+            return "SIGNAL_OUT_OF_RANGE";
     }
     return "UNRECOGNIZED_DIAGNOSTIC";
 }
 
 std::string to_string(const SignalType signal) {
     switch (signal) {
-        case SignalType::Unknown: return "UNKNOWN";
-        case SignalType::VehicleSpeed: return "VEHICLE_SPEED";
-        case SignalType::CoolantTemperature: return "COOLANT_TEMPERATURE";
-        case SignalType::AcceleratorPedal: return "ACCELERATOR_PEDAL";
+        case SignalType::Unknown:
+            return "UNKNOWN";
+        case SignalType::VehicleSpeed:
+            return "VEHICLE_SPEED";
+        case SignalType::CoolantTemperature:
+            return "COOLANT_TEMPERATURE";
+        case SignalType::AcceleratorPedal:
+            return "ACCELERATOR_PEDAL";
     }
     return "UNRECOGNIZED_SIGNAL";
 }
 
-} // namespace validation
+}  // namespace validation
