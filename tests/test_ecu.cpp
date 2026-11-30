@@ -1,8 +1,7 @@
-#include "test_framework.hpp"
-
 #include "can/virtual_can_bus.hpp"
 #include "ecu/ecu.hpp"
 #include "ecu/frame_factory.hpp"
+#include "test_framework.hpp"
 #include "validation/frame_validator.hpp"
 
 TEST_CASE(ecu_updates_telemetry_from_valid_frames) {
@@ -88,7 +87,7 @@ TEST_CASE(rejected_frame_does_not_overwrite_last_valid_telemetry) {
     invalid_speed.id = validation::FrameValidator::kSpeedCanId;
     invalid_speed.dlc = 2;
     invalid_speed.data[0] = 0x09;
-    invalid_speed.data[1] = 0xC5; // 250.1 km/h, outside the test profile
+    invalid_speed.data[1] = 0xC5;  // 250.1 km/h, outside the test profile
     invalid_speed.timestamp_ms = 2;
     ecu.receive(invalid_speed);
 

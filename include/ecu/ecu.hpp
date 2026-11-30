@@ -1,19 +1,16 @@
 #pragma once
 
-#include "can/frame.hpp"
-#include "validation/frame_validator.hpp"
-
 #include <cstddef>
 #include <optional>
 #include <string>
 #include <vector>
 
+#include "can/frame.hpp"
+#include "validation/frame_validator.hpp"
+
 namespace ecu_sim {
 
-enum class EcuState {
-    Operational,
-    SafeState
-};
+enum class EcuState { Operational, SafeState };
 
 struct EcuTelemetry {
     std::optional<double> vehicle_speed_kmh;
@@ -57,4 +54,4 @@ private:
 
 std::string to_string(EcuState state);
 
-} // namespace ecu_sim
+}  // namespace ecu_sim

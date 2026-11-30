@@ -1,18 +1,13 @@
 #pragma once
 
-#include "can/frame.hpp"
-
 #include <cstdint>
 #include <string>
 
+#include "can/frame.hpp"
+
 namespace validation {
 
-enum class SignalType {
-    Unknown,
-    VehicleSpeed,
-    CoolantTemperature,
-    AcceleratorPedal
-};
+enum class SignalType { Unknown, VehicleSpeed, CoolantTemperature, AcceleratorPedal };
 
 enum class DiagnosticCode {
     None,
@@ -45,4 +40,4 @@ public:
 std::string to_string(DiagnosticCode code);
 std::string to_string(SignalType signal);
 
-} // namespace validation
+}  // namespace validation

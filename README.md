@@ -1,4 +1,19 @@
-# Banc logiciel de validation des communications ECU / CAN
+# ECU / CAN Communication Validation Bench
+
+[![CI](https://github.com/KunakaDK/ECU-CAN-Communication-Validation-Bench/actions/workflows/ci.yml/badge.svg)](https://github.com/KunakaDK/ECU-CAN-Communication-Validation-Bench/actions/workflows/ci.yml)
+
+**English summary.** A C++17 software bench that validates CAN frames exchanged between a virtual CAN bus and a simulated ECU. It checks 11-bit identifiers, extended frames, DLC, signal decoding and configured value ranges, injects faults into the virtual bus, logs accepted, rejected and ignored frames, and verifies that the ECU enters and stays in `SAFE_STATE` after a safety-relevant validation failure. **20 automated tests** run with CTest and no external dependencies; CI builds with `-Wall -Wextra -Wpedantic -Wconversion -Wshadow -Werror`. Everything is simulated in-process: no CAN hardware or vehicle is involved.
+
+```bash
+cmake -S . -B build && cmake --build build && ctest --test-dir build --output-on-failure
+./build/ecu_can_bench --demo
+```
+
+The detailed documentation below is in French.
+
+---
+
+## Banc logiciel de validation des communications ECU / CAN
 
 **C++17 · CAN classique simulé · CMake · CTest · tests automatisés**
 

@@ -1,12 +1,12 @@
+#include <iomanip>
+#include <iostream>
+#include <string>
+
 #include "can/frame.hpp"
 #include "can/virtual_can_bus.hpp"
 #include "ecu/ecu.hpp"
 #include "ecu/frame_factory.hpp"
 #include "validation/frame_validator.hpp"
-
-#include <iomanip>
-#include <iostream>
-#include <string>
 
 namespace {
 
@@ -14,9 +14,8 @@ void print_event_log(const ecu_sim::SimulatedEcu& ecu) {
     std::cout << "\nEvent log\n";
     std::cout << "---------\n";
     for (const auto& event : ecu.event_log()) {
-        std::cout << "[" << std::right << std::setw(5) << event.timestamp_ms << " ms] "
-                  << std::left << std::setw(20) << event.event_type
-                  << " " << event.details << '\n';
+        std::cout << "[" << std::right << std::setw(5) << event.timestamp_ms << " ms] " << std::left
+                  << std::setw(20) << event.event_type << " " << event.details << '\n';
     }
 }
 
@@ -80,7 +79,7 @@ int run_demo() {
     return 0;
 }
 
-} // namespace
+}  // namespace
 
 int main(int argc, char* argv[]) {
     if (argc > 1) {

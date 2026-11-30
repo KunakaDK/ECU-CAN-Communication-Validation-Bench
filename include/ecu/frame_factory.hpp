@@ -1,11 +1,11 @@
 #pragma once
 
-#include "can/frame.hpp"
-#include "validation/frame_validator.hpp"
-
 #include <cmath>
 #include <cstdint>
 #include <stdexcept>
+
+#include "can/frame.hpp"
+#include "validation/frame_validator.hpp"
 
 namespace ecu_sim {
 
@@ -27,7 +27,7 @@ public:
     }
 
     static can_sim::CanFrame coolant_temperature(const double temperature_c,
-                                                  const std::uint64_t timestamp_ms = 0) {
+                                                 const std::uint64_t timestamp_ms = 0) {
         if (!std::isfinite(temperature_c) || temperature_c < -40.0 || temperature_c > 150.0) {
             throw std::out_of_range("Coolant temperature must be within -40-150 C");
         }
@@ -41,7 +41,7 @@ public:
     }
 
     static can_sim::CanFrame accelerator_pedal(const double pedal_percent,
-                                                const std::uint64_t timestamp_ms = 0) {
+                                               const std::uint64_t timestamp_ms = 0) {
         if (!std::isfinite(pedal_percent) || pedal_percent < 0.0 || pedal_percent > 100.0) {
             throw std::out_of_range("Pedal value must be within 0-100 percent");
         }
@@ -54,4 +54,4 @@ public:
     }
 };
 
-} // namespace ecu_sim
+}  // namespace ecu_sim
